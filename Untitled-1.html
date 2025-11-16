@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finanças Descomplicadas | Seu Guia para a Liberdade Financeira</title>
+    <!-- Carrega o Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Define a fonte Inter (padrão do Tailwind) e fundo */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fc; /* Fundo claro e limpo */
+            color: #1f2937; /* Texto escuro */
+        }
+        /* Estilo para a barra de navegação principal (fixa) */
+        .nav-item {
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            font-weight: 500;
+        }
+        .nav-item:hover, .nav-item.active {
+            background-color: #06b6d4; /* Teal 500 */
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(6, 182, 212, 0.4), 0 2px 4px -2px rgba(6, 182, 212, 0.4);
+        }
+        .card-shadow {
+             box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .text-finance {
+            color: #06b6d4; /* Cor primária: Teal */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cabeçalho Fixo (Navbar) -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center py-4">
+            <!-- Logo/Título -->
+            <h1 class="text-2xl font-extrabold text-finance flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+                Finanças Descomplicadas
+            </h1>
+            
+            <!-- Navegação (Menu) -->
+            <nav id="main-nav" class="hidden md:flex space-x-2 lg:space-x-4">
+                <a class="nav-item active" onclick="showPage('home')">Home</a>
+                <a class="nav-item" onclick="showPage('investimentos')">Investimentos Inteligentes</a>
+                <a class="nav-item" onclick="showPage('orcamento')">Orçamento Pessoal</a>
+                <a class="nav-item" onclick="showPage('liberdade')">Liberdade Financeira</a>
+                <a class="nav-item" onclick="showPage('contatos')">Contatos</a>
+            </nav>
+
+            <!-- Botão de Menu para Mobile -->
+            <button id="mobile-menu-button" class="md:hidden p-2 rounded-md hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-finance">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+        <!-- Menu Mobile Expansível -->
+        <div id="mobile-menu" class="hidden md:hidden px-4 pb-4 space-y-2 bg-white border-t border-gray-100">
+            <a class="nav-item w-full block text-gray-700 active" onclick="showPage('home'); toggleMobileMenu()">Home</a>
+            <a class="nav-item w-full block text-gray-700" onclick="showPage('investimentos'); toggleMobileMenu()">Investimentos Inteligentes</a>
+            <a class="nav-item w-full block text-gray-700" onclick="showPage('orcamento'); toggleMobileMenu()">Orçamento Pessoal</a>
+            <a class="nav-item w-full block text-gray-700" onclick="showPage('liberdade'); toggleMobileMenu()">Liberdade Financeira</a>
+            <a class="nav-item w-full block text-gray-700" onclick="showPage('contatos'); toggleMobileMenu()">Contatos</a>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal Dinâmico -->
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-10 min-h-screen">
+        <div id="content-area">
+            <!-- O conteúdo será injetado aqui pelo JavaScript -->
+        </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-gray-800 text-white py-6 mt-10">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p>&copy; 2025 Finanças Descomplicadas. Todos os direitos reservados.</p>
+            <p class="text-sm text-gray-400 mt-2">Construindo um futuro financeiro sólido, um passo de cada vez.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Variável global para armazenar o nome da página atual
+        let currentPage = 'home';
+
+        // --- Conteúdo das Páginas ---
+        const pageContent = {
+            home: `
+                <!-- Seção de Destaque / Introdução -->
+                <section class="mb-12 p-8 bg-finance text-white rounded-xl shadow-lg card-shadow">
+                    <h2 class="text-4xl font-bold mb-4">Bem-vindo(a) ao Finanças Descomplicadas!</h2>
+                    <p class="text-xl opacity-90">
+                        Nosso blog é o seu guia essencial para transformar a maneira como você lida com o dinheiro. 
+                        Acreditamos que a educação financeira deve ser acessível e prática, ajudando você a sair das dívidas,
+                        construir um orçamento sólido e, o mais importante, investir para alcançar a sua 
+                        <span class="font-bold">Liberdade Financeira</span>.
+                    </p>
+                    <p class="mt-4 text-lg opacity-80">
+                        Nossos conteúdos de destaque abaixo foram criados para guiar sua jornada do zero ao sucesso financeiro.
+                    </p>
+                </section>
+
+                <!-- Conteúdos de Destaque -->
+                <section>
+                    <h2 class="text-3xl font-semibold mb-6 border-b-2 pb-2 border-gray-200">Conteúdos de Destaque</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                        <!-- Destaque 1: Investimentos Inteligentes -->
+                        <div class="bg-white rounded-xl overflow-hidden shadow-lg card-shadow">
+                            <a class="cursor-pointer" onclick="showPage('investimentos')">
+                                <img src="https://placehold.co/600x400/06B6D4/ffffff?text=Investir" 
+                                     alt="" 
+                                     class="w-full h-48 object-cover transition duration-300 hover:opacity-85 rounded-t-xl"
+                                     onerror="this.onerror=null;this.src='https://placehold.co/600x400/06B6D4/ffffff?text=Investimentos+Inteligentes';">
+                            </a>
+                            <div class="p-6">
+                                <h3 class="text-xl font-semibold mb-2 text-finance">Investimentos Inteligentes</h3>
+                                <p class="text-gray-600 mb-4">
+                                    Aprenda a fazer seu dinheiro trabalhar por você. Do Tesouro Direto às ações, descubra as melhores estratégias para iniciantes e avançados.
+                                </p>
+                                <a class="text-finance font-medium hover:underline cursor-pointer" onclick="showPage('investimentos')">
+                                    Leia mais &rarr;
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Destaque 2: Orçamento Pessoal -->
+                        <div class="bg-white rounded-xl overflow-hidden shadow-lg card-shadow">
+                            <a class="cursor-pointer" onclick="showPage('orcamento')">
+                                <img src="https://placehold.co/600x400/10B981/ffffff?text=Orçamento" 
+                                     alt="[Image of personal budget]" 
+                                     class="w-full h-48 object-cover transition duration-300 hover:opacity-85 rounded-t-xl"
+                                     onerror="this.onerror=null;this.src='https://placehold.co/600x400/10B981/ffffff?text=Orçamento+Pessoal';">
+                            </a>
+                            <div class="p-6">
+                                <h3 class="text-xl font-semibold mb-2 text-finance">Orçamento Pessoal</h3>
+                                <p class="text-gray-600 mb-4">
+                                    Domine suas finanças com um orçamento à prova de falhas. Elimine gastos desnecessários e crie uma reserva de emergência.
+                                </p>
+                                <a class="text-finance font-medium hover:underline cursor-pointer" onclick="showPage('orcamento')">
+                                    Leia mais &rarr;
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Destaque 3: Liberdade Financeira -->
+                        <div class="bg-white rounded-xl overflow-hidden shadow-lg card-shadow">
+                            <a class="cursor-pointer" onclick="showPage('liberdade')">
+                                <img src="https://placehold.co/600x400/F59E0B/ffffff?text=Liberdade" 
+                                     alt="[Image of financial freedom]" 
+                                     class="w-full h-48 object-cover transition duration-300 hover:opacity-85 rounded-t-xl"
+                                     onerror="this.onerror=null;this.src='https://placehold.co/600x400/F59E0B/ffffff?text=Liberdade+Financeira';">
+                            </a>
+                            <div class="p-6">
+                                <h3 class="text-xl font-semibold mb-2 text-finance">Liberdade Financeira</h3>
+                                <p class="text-gray-600 mb-4">
+                                    O caminho para viver de renda. Entenda o conceito, calcule seu número mágico e planeje sua aposentadoria antecipada.
+                                </p>
+                                <a class="text-finance font-medium hover:underline cursor-pointer" onclick="showPage('liberdade')">
+                                    Leia mais &rarr;
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+            `,
+            investimentos: `
+                <section class="bg-white p-8 rounded-xl shadow-lg card-shadow">
+                    <h2 class="text-4xl font-bold mb-6 text-finance">Investimentos Inteligentes</h2>
+                    <img src="https://placehold.co/800x400/06B6D4/ffffff?text=Investimentos" 
+                         alt="[Image of stock market graph and coins]" 
+                         class="w-full h-auto object-cover rounded-lg mb-6 shadow-md"
+                         onerror="this.onerror=null;this.src='https://placehold.co/800x400/06B6D4/ffffff?text=Investir+Melhor';">
+                    
+                    <p class="text-lg text-gray-700 mb-4">
+                        Investir não é um mistério, é uma habilidade que qualquer pessoa pode desenvolver. O segredo é começar cedo e com sabedoria.
+                        Nesta página, desvendamos o mundo dos investimentos, desde a Renda Fixa (CDBs, Tesouro Direto) até a Renda Variável (Ações, FIIs).
+                    </p>
+                    <h3 class="text-2xl font-semibold mt-6 mb-4 border-b pb-1">Os Pilares do Investimento</h3>
+                    <ul class="list-disc pl-6 space-y-3 text-gray-600">
+                        <li><span class="font-medium text-finance">Reserva de Emergência:</span> O seu porto seguro, o primeiro passo antes de qualquer investimento arriscado.</li>
+                        <li><span class="font-medium text-finance">Diversificação:</span> Nunca coloque todos os ovos na mesma cesta. Distribua seus ativos para gerenciar riscos.</li>
+                        <li><span class="font-medium text-finance">Longo Prazo:</span> O poder dos juros compostos trabalha melhor com o tempo. Pense em décadas, não em meses.</li>
+                        <li><span class="font-medium text-finance">Aporte Consistente:</span> Invista um valor fixo todo mês, independentemente das condições do mercado.</li>
+                    </ul>
+                </section>
+            `,
+            orcamento: `
+                <section class="bg-white p-8 rounded-xl shadow-lg card-shadow">
+                    <h2 class="text-4xl font-bold mb-6 text-finance">Orçamento Pessoal: O Mapeamento das suas Finanças</h2>
+                    <img src="https://placehold.co/800x400/10B981/ffffff?text=Controle+de+Gastos" 
+                         alt="[Image of personal finance spreadsheet]" 
+                         class="w-full h-auto object-cover rounded-lg mb-6 shadow-md"
+                         onerror="this.onerror=null;this.src='https://placehold.co/800x400/10B981/ffffff?text=Orçamento+Eficiente';">
+                    
+                    <p class="text-lg text-gray-700 mb-4">
+                        Um orçamento eficiente é a fundação para qualquer objetivo financeiro. Sem saber para onde seu dinheiro está indo, 
+                        é impossível tomar decisões corretas sobre poupança e investimento.
+                    </p>
+                    <h3 class="text-2xl font-semibold mt-6 mb-4 border-b pb-1">Passos para um Orçamento de Sucesso</h3>
+                    <ol class="list-decimal pl-6 space-y-3 text-gray-600">
+                        <li><span class="font-medium text-finance">Anote Tudo:</span> Registre cada centavo de receita e despesa por 30 dias.</li>
+                        <li><span class="font-medium text-finance">Classifique os Gastos:</span> Separe em categorias como moradia, transporte, alimentação e lazer.</li>
+                        <li><span class="font-medium text-finance">Regra 50/30/20:</span> Direcione 50% para necessidades, 30% para desejos e 20% para poupança/investimentos.</li>
+                        <li><span class="font-medium text-finance">Reajuste Mensal:</span> Analise o que funcionou e o que precisa ser cortado ou ajustado no mês seguinte.</li>
+                    </ol>
+                    <p class="mt-4 italic text-gray-500">"Dar nome a cada real é o primeiro passo para a prosperidade."</p>
+                </section>
+            `,
+            liberdade: `
+                <section class="bg-white p-8 rounded-xl shadow-lg card-shadow">
+                    <h2 class="text-4xl font-bold mb-6 text-finance">O Caminho para a Liberdade Financeira</h2>
+                    <img src="https://placehold.co/800x400/F59E0B/ffffff?text=Viver+de+Renda" 
+                         alt="" 
+                         class="w-full h-auto object-cover rounded-lg mb-6 shadow-md"
+                         onerror="this.onerror=null;this.src='https://placehold.co/800x400/F59E0B/ffffff?text=Liberdade+e+Renda';">
+                    
+                    <p class="text-lg text-gray-700 mb-4">
+                        A Liberdade Financeira não é sobre ser milionário, é sobre ter o suficiente de renda passiva 
+                        (gerada pelos seus investimentos) para cobrir todas as suas despesas mensais, permitindo-lhe
+                        viver sem depender de um emprego.
+                    </p>
+                    <h3 class="text-2xl font-semibold mt-6 mb-4 border-b pb-1">Como Calcular Sua Meta</h3>
+                    <p class="text-gray-600 mb-4">
+                        O cálculo mais simples é o "Número Mágico". Estime suas despesas anuais e multiplique esse valor por 25.
+                        O resultado é o montante total que você precisa ter investido, sob a premissa de que 
+                        você pode retirar 4% ao ano (Taxa de Saque Segura) corrigidos pela inflação, sem esgotar o capital.
+                    </p>
+                    <div class="bg-blue-50 p-4 rounded-lg border border-blue-200">
+                        <p class="font-semibold text-gray-700">Fórmula Simplificada:</p>
+                        <p class="text-xl font-mono mt-1 text-finance">
+                            Despesas Anuais Estimadas &times; 25 = Meta de Patrimônio
+                        </p>
+                    </div>
+                    <p class="mt-4 text-gray-600">
+                        Comece a poupar e investir ativamente hoje para acelerar a chegada neste marco!
+                    </p>
+                </section>
+            `,
+            contatos: `
+                <section class="bg-white p-8 rounded-xl shadow-lg card-shadow max-w-lg mx-auto">
+                    <h2 class="text-4xl font-bold mb-6 text-finance text-center">Fale Conosco</h2>
+                    <p class="text-lg text-gray-700 mb-6 text-center">
+                        Tem dúvidas, sugestões ou quer colaborar? Envie-nos uma mensagem!
+                    </p>
+                    
+                    <!-- Formulário de Contato Simulado -->
+                    <form class="space-y-4">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700">Seu Nome</label>
+                            <input type="text" id="name" name="name" placeholder="Seu nome completo"
+                                   class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-finance focus:border-finance sm:text-sm">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700">Seu Email</label>
+                            <input type="email" id="email" name="email" placeholder="seu.email@exemplo.com"
+                                   class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-finance focus:border-finance sm:text-sm">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700">Mensagem</label>
+                            <textarea id="message" name="message" rows="4" placeholder="Escreva sua mensagem aqui..."
+                                      class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-finance focus:border-finance sm:text-sm"></textarea>
+                        </div>
+                        <button type="button" onclick="sendMessage()"
+                                class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-lg font-medium text-white bg-finance hover:bg-cyan-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-finance transition duration-150 ease-in-out">
+                            Enviar Mensagem
+                        </button>
+                    </form>
+
+                    <!-- Área de Mensagem (Feedback) -->
+                    <div id="message-feedback" class="mt-4 hidden p-3 rounded-lg text-center text-sm font-medium bg-green-100 text-green-700 border border-green-300">
+                        <!-- Mensagem de feedback será exibida aqui -->
+                    </div>
+                </section>
+            `
+        };
+
+        /**
+         * Função principal para alternar o conteúdo da página e atualizar a navegação.
+         * @param {string} pageName - O nome da página (chave no objeto pageContent).
+         */
+        function showPage(pageName) {
+            const contentArea = document.getElementById('content-area');
+            const navItems = document.querySelectorAll('.nav-item');
+            
+            // 1. Atualiza o conteúdo
+            contentArea.innerHTML = pageContent[pageName] || pageContent.home;
+            currentPage = pageName;
+
+            // 2. Atualiza os botões de navegação para destacar a página ativa
+            navItems.forEach(item => {
+                // Remove a classe 'active' de todos
+                item.classList.remove('active');
+                
+                // Adiciona a classe 'active' ao item que corresponde à página atual
+                if (item.getAttribute('onclick') && item.getAttribute('onclick').includes(`showPage('${pageName}')`)) {
+                    item.classList.add('active');
+                }
+            });
+        }
+        
+        /**
+         * Função de feedback para o formulário de Contato (simulação).
+         */
+        function sendMessage() {
+            const feedbackDiv = document.getElementById('message-feedback');
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+
+            if (name && email && message) {
+                feedbackDiv.textContent = `Obrigado, ${name}! Sua mensagem foi enviada com sucesso e responderemos em breve.`;
+                feedbackDiv.classList.remove('hidden', 'bg-red-100', 'text-red-700', 'border-red-300');
+                feedbackDiv.classList.add('bg-green-100', 'text-green-700', 'border-green-300');
+            } else {
+                feedbackDiv.textContent = 'Por favor, preencha todos os campos para enviar a mensagem.';
+                feedbackDiv.classList.remove('hidden', 'bg-green-100', 'text-green-700', 'border-green-300');
+                feedbackDiv.classList.add('bg-red-100', 'text-red-700', 'border-red-300');
+            }
+            feedbackDiv.style.display = 'block';
+        }
+
+        /**
+         * Função para alternar o menu mobile.
+         */
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Event Listeners
+        document.getElementById('mobile-menu-button').addEventListener('click', toggleMobileMenu);
+
+        // Inicializa o site na página Home quando o documento estiver pronto
+        document.addEventListener('DOMContentLoaded', () => {
+            showPage('home');
+        });
+    </script>
+</body>
+</html>
